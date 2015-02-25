@@ -1,4 +1,4 @@
-# Collaboration tool specification
+# Specification
 
 ## Purpose of the tool
 A quick and easy way to define projects (might be it-unrelated) and add tasks to them. Assign tasks to collaborators and finish boards (and projects)
