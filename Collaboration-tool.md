@@ -14,5 +14,5 @@ A quick and easy way to define projects (might be it-unrelated) and add tasks to
 * As a collaborator, I want to create a task in a board
 * As a collaborator, I want to assign a task to another collaborator of the project
 * As an assignee, I want to change the state of my task
-* As a collaborator, I want to comment on a task
+* As a collaborator, I want to comment on a task (+ edit + delete)
 
