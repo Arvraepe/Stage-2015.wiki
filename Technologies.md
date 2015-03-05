@@ -4,3 +4,5 @@
 * **RequireJS**: Async Module/Script loading [http://requirejs.org/](http://requirejs.org/)
 * **Web Tokens**: Authentication in Local Storage as JSON Objet [http://jwt.io/](http://jwt.io/)
 * **Restify**: NodeJS framework for REST API's [http://mcavage.me/node-restify/](http://mcavage.me/node-restify/)
+* **Sass**: New compiled way for styling an application [http://sass-lang.com/](http://sass-lang.com/)
+* **Bootstrap**: Amazing CSS library and widget framework for components [http://getbootstrap.com/](http://getbootstrap.com/)
