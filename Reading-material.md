@@ -1,6 +1,6 @@
 * **Yeoman**: technology stack for front-end development environments [http://yeoman.io/](http://yeoman.io/)
-* **Bower**: Dependency management tool for JavaScript libraries [http://bower.io/](http://bower.io/) (in yeoman)
-* **Grunt**: JavaScript task runner / build tool [http://gruntjs.com/](http://gruntjs.com/) (in yeoman)
+* **Bower**: Dependency management tool for JavaScript libraries [http://bower.io/](http://bower.io/)
+* **Grunt**: JavaScript task runner / build tool [http://gruntjs.com/](http://gruntjs.com/)
 * **RequireJS**: Async Module/Script loading [http://requirejs.org/](http://requirejs.org/)
 * **Web Tokens**: Authentication in Local Storage as JSON Objet [http://jwt.io/](http://jwt.io/)
 * **Restify**: NodeJS framework for REST API's [http://mcavage.me/node-restify/](http://mcavage.me/node-restify/)
