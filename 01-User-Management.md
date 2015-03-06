@@ -1,5 +1,5 @@
-Our collaboration tool will have users and we will need to have a way to manage them. Everyone will be able to register for an account. They will need to provide an email (for resetting password), username, and a password. Once registered, the user is able to login (no need for email validation for now). When logged in the User should she a dashboard page with entry points to different functionalities (that will be added in future milestones). 
+Our collaboration tool will have **users **and we will need to have a way to manage them. Everyone will be able to **register **for an account. They will need to provide an _email _(for resetting password), _username_, and a _password_. Once registered, the user is able to **login **(no need for email validation for now). When logged in the User should she a **dashboard **page with entry points to different functionalities (that will be added in future milestones). 
 
-There should be an avatar on the dashboard indicating the logged-in user, from there the user should be able to access their settings. The user is allowed to change their email, password, and avatar (file upload), but will need to enter his password to do so.
+There should be an **avatar **on the dashboard indicating the logged-in user, from there the user should be able to access their settings. The user is allowed to change their _email_, _password_, and _avatar _(file upload), but will need to enter his **password **to do so.
 
-Users that have forgotten their password, should be able to reset them. They will receive an email with a link where they can change it.
+Users that have forgotten their password, should be able to **reset **them. They will receive an email with a link where they can change it.
