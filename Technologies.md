@@ -8,3 +8,4 @@
 * **Sass**: New compiled way for styling an application [http://sass-lang.com/](http://sass-lang.com/)
 * **Bootstrap**: Amazing CSS library for components [http://getbootstrap.com/](http://getbootstrap.com/)
 * **Underscore**: Framework with functional methods [http://underscorejs.org/](http://underscorejs.org/)
+* **Sequelize**: ORM for SQL DB for NodeJS [http://docs.sequelizejs.com/en/latest/](http://docs.sequelizejs.com/en/latest/)
