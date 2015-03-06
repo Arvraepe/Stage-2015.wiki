@@ -1,0 +1,7 @@
+After logging in, a user is able to create new projects. In the application, projects is just a collection of boards. These boards will contain the different tasks that need to be done in Projects. Boards can be created based on Sprints (if you want to work as Scrum) but can also be divided in categories: e.g. Board for Database tasks, Front-end Tasks, REST API Tasks, etc.
+
+When the user creates a Project, he will be the owner and administrator of that project (leader). That will give him some extra rights. A project owner is the only person able to add collaborators to a project. A collaborator is a user (known in the system) that can be assigned to a task in a board in the project.
+
+Every project has a name, a short code, description, and a deadline (optional). The project owner can change the deadline of the project. The shortcode should be unique and is used for referencing back to the project. Example: name = Collaboration Tool, short name = CT. We need the short name for generating the name of tasks. Every task will have the project short name and a counter. The first task in the CT project will have the identifier CT-1. This will make the identifier of the task unique but readable.
+
+When a user logs in he should see a list of project on which he is collaborating and/or a list of project
