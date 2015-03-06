@@ -7,3 +7,4 @@
 * **HapiJS**: NodeJS framework for REST API's [http://hapijs.com/](http://hapijs.com/)
 * **Sass**: New compiled way for styling an application [http://sass-lang.com/](http://sass-lang.com/)
 * **Bootstrap**: Amazing CSS library for components [http://getbootstrap.com/](http://getbootstrap.com/)
+* **Underscore**: Framework with functional methods [http://underscorejs.org/](http://underscorejs.org/)
