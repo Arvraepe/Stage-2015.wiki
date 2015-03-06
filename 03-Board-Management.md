@@ -3,3 +3,5 @@ When the user has created a project, he can add one or more **boards** to it. Th
 The board view will consist of three lists. The first list contains every task that is in the **Todo** state. The second list every task that is **In progress**. The last list will contain all the **Finished** tasks in the board. 
 
 Users need to be able to change the state of a task through dragging and dropping the item from one list to another. Only the project owner can drag **every** task to everywhere. Otherwise only the task **creator** or **assignee** can change the state of a task.
+
+When a user opens a project, he should see a list of boards. This list could be a horizontal bar at the top of the page. When a board is selected, the board is displayed on the page. 
