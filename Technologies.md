@@ -10,4 +10,5 @@
 * **Underscore**: Framework with functional methods [http://underscorejs.org/](http://underscorejs.org/)
 * **Sequelize**: ORM for SQL DB for NodeJS [http://docs.sequelizejs.com/en/latest/](http://docs.sequelizejs.com/en/latest/)
 * **Moment**: JS Library for managing time [http://momentjs.com/](http://momentjs.com/)
-* **MongoDB**: Database with nodejs driver [http://docs.mongodb.org/ecosystem/drivers/node-js/](http://docs.mongodb.org/ecosystem/drivers/node-js/)
+* **MongoDB**: NoSQL db [https://www.mongodb.org/](https://www.mongodb.org/)
+* **Mongoose**: NodeJS driver for MongoDB [http://mongoosejs.com/](http://mongoosejs.com/)
