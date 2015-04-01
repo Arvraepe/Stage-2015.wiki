@@ -7,3 +7,4 @@ A user schema looks like this:
 * firstName
 * lastName
 * salt
+* _id (db generated)
