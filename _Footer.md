@@ -1,8 +1,9 @@
 ## User
-A user has
+A user schema looks like this:
 * email
 * username
 * password
 * avatar
 * firstName
 * lastName
+* salt
