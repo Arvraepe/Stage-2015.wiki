@@ -8,11 +8,11 @@ User
 
 A user schema looks like this:
 
-* email
-* username
-* password
+* email String - Regex = ^[a-zA-Z0-9.!#$%&’*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$
+* username String - Has to be unique
+* password - String Regex = ^[a-zA-Z]\w{7,20}$
 * avatar
-* firstName
-* lastName
-* salt
+* firstName - String Regex = ^[a-z ,.'-]+$ (atleast 2 characters) 
+* lastName - String Regex = ^[a-z ,.'-]+$ (atleast 2 characters) 
+* salt 
 * _id (db generated)
