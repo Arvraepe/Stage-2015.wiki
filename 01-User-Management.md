@@ -3,3 +3,16 @@ Our collaboration tool will have **users** and we will need to have a way to man
 There should be an **avatar** on the dashboard indicating the logged-in user, from there the user should be able to access their settings. The user is allowed to change their _email_, _password_, and _avatar_ (file upload), but will need to enter his **password** to do so.
 
 Users that have forgotten their password, should be able to **reset** them. They will receive an email with a link where they can change it.
+
+User
+
+A user schema looks like this:
+
+* email
+* username
+* password
+* avatar
+* firstName
+* lastName
+* salt
+* _id (db generated)
