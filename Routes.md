@@ -4,10 +4,9 @@ The interface of our server userRoutes looks like this:
 * /register - POST - expects 5 parameters: username, firstname, lastname, email, password
 * /login - POST - expects 2 parameters: username and password
 * /user/exists - GET - expects 1 parameter: username or email
-* /user/updateuser - PUT - expects 2 parameters, firstname and lastname
+* /user/updateuser - PUT - expects 3 parameters, and 2 more if user wants to also update password: firstname, lastname, email, oldPassword and newPassword.
 * /user/uploadavatar - POST - expects a file, supported formats are: gif
 * /user/uploads/:username - GET - expects 1 parameter, username
-* /user/changepassword - PUT - expects 2 parameters, oldPassword and newPassword
 * /user/resetpassword - POST - expects 1 parameter, email
 * /user/resetpassword/confirm - PUT - expects 2 parameters, uuid and newPassword
 * /user/invitecoworkers - POST - expects 1 parameter, an array of emails
