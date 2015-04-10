@@ -13,12 +13,16 @@ The interface of our server userRoutes looks like this:
 * /user/invitecoworkers - POST - expects 1 parameter, an array of emails
 
 Every result has the same structure which looks like this:
->    { "success" : boolean,
->      "messages" : [{
->     "code" : String
->     "message" : String
->    }]
->    "data" : Object }
+```
+{ 
+    "success" : boolean,`  
+    "messages" : [{`  
+        "code" : String`  
+        "message" : String`  
+    }]`  
+    "data" : Object 
+}  
+```
 
 Most of the paths defined are obvious and need no further explanation. 
 On register, email and username needs to be unique.
