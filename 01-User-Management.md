@@ -16,3 +16,12 @@ A user schema looks like this:
 * lastName - String Regex = ^[a-z ,.'-]+$ (atleast 2 characters) 
 * salt 
 * _id (db generated)
+* __v (db generated)
+* imageExtension - String, optional, only available when the user uploaded an avatar. 
+* recovery : { //childDocument, optional, is generated when the user asks for a password reset.
+    * uuid - String Unique
+    * date - Date, when the recovery will expire
+}
+
+
+
