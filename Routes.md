@@ -14,11 +14,11 @@ The interface of our server userRoutes looks like this:
 Every result has the same structure which looks like this:
 ```
 { 
-    "success" : boolean,`  
-    "messages" : [{`  
-        "code" : String`  
-        "message" : String`  
-    }]`  
+    "success" : boolean,  
+    "messages" : [{
+        "code" : String
+        "message" : String
+    }]
     "data" : Object 
 }  
 ```
