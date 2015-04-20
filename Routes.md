@@ -5,7 +5,7 @@ Every result has the same structure which looks like this:
     "messages" : [{
         "code" : String
         "message" : String
-    }]
+    },..]
     "data" : Object 
 }  
 ```
