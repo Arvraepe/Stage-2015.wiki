@@ -17,11 +17,11 @@ The interface of our server userRoutes looks like this:
 * /login - POST - expects 2 parameters: username and password
 * /user/exists - GET - expects 1 parameter: username or email
 * /user/updateuser - PUT - expects 3 parameters, and 2 more if user wants to also update password: firstname, lastname, email, oldPassword and newPassword.
-* /user/uploadavatar - POST - expects a file, supported formats are: gif
-* /user/uploads/:username - GET - expects 1 parameter, username
+* /user/uploadavatar - POST - expects a file, supported formats are: gif, png and jpg
 * /user/resetpassword - POST - expects 1 parameter, email
 * /user/resetpassword/confirm - PUT - expects 2 parameters, uuid and newPassword
 * /user/invitecoworkers - POST - expects 1 parameter, an array of emails
+* /user/findlike - GET - 1 parameter: username
 
 
 
@@ -35,6 +35,7 @@ user/uploads will get the image and return it in a base64 string, for now. (We a
 
 user/resetpassword will sent an email to the user. The system will generate a uuid and builds a link to where you can insert a new password. The user can request the mail to be sent again but this will not make a new uuid. the uuid will remain valid for 24 hours. After this period the user will have to request a new password reset. if the user goes to the link with the provided uuid but it has already expired, the password will not be reset.
 
+findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are currently not sorted but this will be a feature that is added later. The filter will put users who you've collaborated with previously first. 
 
 #ProjectRoutes
 
