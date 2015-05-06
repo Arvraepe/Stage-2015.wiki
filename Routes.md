@@ -23,10 +23,41 @@ The interface of our server userRoutes looks like this:
 * /user/invitecoworkers - POST - expects 1 parameter, an array of emails
 * /user/findlike - GET - 1 parameter: username
 
+## Register
+This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success.
+```
+{
+    email: "someone@gmail.com",
+    firstname: "Glenn",
+    lastname: "Van Looveren",
+    password: "mypassword",
+    username: "Glenn"
+}
+```
 
-
-Most of the paths defined are obvious and need no further explanation. 
-On register, email and username needs to be unique.
+## Login
+this checks the user credentials and returns a token. You need to use this token in future calls to the api. in the code below is an example of the request parameters and the data object returned by the api:
+### Request
+```
+{
+   username: "Glenn",
+   password: "password"
+}
+```
+### Response data
+```
+{
+    token: "someTokenString",
+    user: {
+        email: "someone@gmail.com",
+        firstname: "Glenn",
+        lastname: "Van Looveren:,
+        imageUrl: "url to the default image",
+        role: "user",
+        username: "Glenn"
+    }
+}
+```
 On user/exists we expect one parameter. So don't do user/exists?username=username&email=email. This will only check username. if you want to check both you will need to make 2 different calls: user/exists?username=username and user/exists?email=email
 
 When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG.
