@@ -23,7 +23,7 @@ The interface of our server userRoutes looks like this:
 * /user/invitecoworkers - POST - expects 1 parameter, an array of emails
 * /user/findlike - GET - 1 parameter: username
 
-## Register
+## /register
 This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success.
 ### Request params
 ```
@@ -35,8 +35,12 @@ This will register a new user. below is an example of request parameters. email 
     username: "Glenn"
 }
 ```
+### Response data
+```
+{}
+```
 
-## Login
+## /login
 this checks the user credentials and returns a token. You need to use this token in future calls to the api. in the code below is an example of the request parameters and the data object returned by the api:
 ### Request params
 ```
@@ -60,8 +64,19 @@ this checks the user credentials and returns a token. You need to use this token
 }
 ```
 
-## UserExists
-On user/exists we expect one parameter. So don't do user/exists?username=username&email=email. This will only check username. if you want to check both you will need to make 2 different calls: user/exists?username=username and user/exists?email=email. The response data is pretty straight forward.
+## /user/exists
+On user/exists we expect one parameter. if you want to check both you will need to make 2 different calls. The response data is pretty straight forward. if username and email is provided in the same request, the system will only check username.
+### request data
+```
+{
+    email: "someone@gmail.com"
+}
+```
+```
+{
+    username: "Glenn"
+}
+```
 ### response data
 ```
 {
@@ -69,7 +84,7 @@ On user/exists we expect one parameter. So don't do user/exists?username=usernam
 }
 ```
 
-## UpdateUser
+## /user/updateuser
 on updateUser you can change firstname, lastname and email as well as password. To change the user details you do not need to send a password. If you do send a password, you also need to send the old password. If the old password is not correct none of the other user data will be modified. You will alos receive a message of this in the response. 
 ### Request params
 ```
@@ -96,7 +111,7 @@ on updateUser you can change firstname, lastname and email as well as password. 
 }
 ```
 
-## UploadAvatar
+## /user/uploadavatar
 When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.paramswill have to containa file
 ### Response data
 ```
@@ -105,7 +120,7 @@ When uploading an avatar the user will have to choose an image. The extension of
 }
 ```
 
-## Resetpassword
+## /user/resetpassword
 Reset password expects an email address, a domain and a recover path (recover path MUST end with a "/"). if the email has no registered user attached to it you will get an error message. if it does an email well be sent with the specified link. a uuid will be added to the link so you should handle this. You need this uuid in order to confirm the reset. There will be no data in the response.
 ### Request params
 ```
@@ -125,8 +140,12 @@ The user will receive an email which looks like this:
 > _Password reset links are valid for only 24 hours. If the link expires, you will need to submit a new request._
 
 > _If you didn't request a change, please disregard this e-mail and your password will stay the same._
+### Response data
+```
+{}
+```
 
-## Confirm reset
+## /user/resetpassword/confirm
 In order to confrim the reset you will need the uuid. The server only requires the new password, so if you want the user to type the password twice you will need to provide that in the front end. The user can request the mail to be sent again but this will not make a new uuid. the uuid will remain valid for 24 hours. After this period the user will have to request a new password reset. if the user goes to the link with the provided uuid but it has already expired, the password will not be reset. The response data will be a user object. Same as in updateUser
 ### Request params
 ```
@@ -135,7 +154,20 @@ In order to confrim the reset you will need the uuid. The server only requires t
     uuid: "d3ca87c0-f489-11e4-ae96-1305d5c9eeca"
 }
 ```
-## InviteCollaborators
+### Response data
+```
+{
+    user: {
+        email: "someone@gmail.com",
+        firstname: "Glenn",
+        lastname: "Van Looveren:,
+        imageUrl: "url to the default image",
+        role: "user",
+        username: "Glenn"
+    }
+}
+```
+## /user/invitecoworkers
 params should contain an array of emails. You should also send a domain and a registerPath. Like in resetpassword, the user will be sent an email with a specific link. 
 ### Request params
 ```
@@ -153,7 +185,10 @@ params should contain an array of emails. You should also send a domain and a re
     registerPath: "path/to/register/"
 }
 ```
-
+### response data
+```
+{}
+```
 ## Findlike
 
 findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are sorted by how many times you are in a project with a user. If you are in 5 projects and there's someone with you who is also in those 5 projects and the string occurs in his username, he will be on top of the list. Only the top 10 results are returned. Requires a token. Note that if you delete a project you no longer have 5 projects in commen.
