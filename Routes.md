@@ -140,6 +140,7 @@ The user will receive an email which looks like this:
 > _Password reset links are valid for only 24 hours. If the link expires, you will need to submit a new request._
 
 > _If you didn't request a change, please disregard this e-mail and your password will stay the same._
+
 ### Response data
 ```
 {}
