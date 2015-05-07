@@ -24,7 +24,7 @@ The interface of our server userRoutes looks like this:
 * /user/findlike - GET - 1 parameter: username
 
 ## /register
-This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success.
+This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success. You can also include a uuid, If you do the user will be added to the project which has a corresponding uuid when the registration is complete.
 ### Request params
 ```
 {
@@ -33,6 +33,31 @@ This will register a new user. below is an example of request parameters. email 
     lastname: "Van Looveren",
     password: "mypassword",
     username: "Glenn"
+    projectId: "someProjectId"
+}
+```
+### Response possible messages
+```
+[
+    { 
+        code: "ERROR",
+        message: "Username already exists."
+    },
+    {
+        code: "ERROR"
+        message: "A user has already registered using this email."
+    },
+    {
+        code: "ERROR"
+        message: "Provided email was incorrect." // can also be username, firstname, lastname etc...
+    },
+    {
+        code: "WARN"
+        message: "Project does not exist."
+    {
+        code: "INFO"
+        message: "User registered successfully."
+    }
 }
 ```
 ### Response data
