@@ -25,6 +25,7 @@ The interface of our server userRoutes looks like this:
 
 ## Register
 This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success.
+### Request params
 ```
 {
     email: "someone@gmail.com",
@@ -37,7 +38,7 @@ This will register a new user. below is an example of request parameters. email 
 
 ## Login
 this checks the user credentials and returns a token. You need to use this token in future calls to the api. in the code below is an example of the request parameters and the data object returned by the api:
-### Request
+### Request params
 ```
 {
    username: "Glenn",
@@ -58,16 +59,124 @@ this checks the user credentials and returns a token. You need to use this token
     }
 }
 ```
-On user/exists we expect one parameter. So don't do user/exists?username=username&email=email. This will only check username. if you want to check both you will need to make 2 different calls: user/exists?username=username and user/exists?email=email
 
-When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG.
+## UserExists
+On user/exists we expect one parameter. So don't do user/exists?username=username&email=email. This will only check username. if you want to check both you will need to make 2 different calls: user/exists?username=username and user/exists?email=email. The response data is pretty straight forward.
+### response data
+```
+{
+    exists: false
+}
+```
 
-user/uploads will get the image and return it in a base64 string, for now. (We are looking inot serve static)
+## UpdateUser
+on updateUser you can change firstname, lastname and email as well as password. To change the user details you do not need to send a password. If you do send a password, you also need to send the old password. If the old password is not correct none of the other user data will be modified. You will alos receive a message of this in the response. 
+### Request params
+```
+{
+    email: "someone@gmail.com",
+    firstname: "Glenn",
+    lastname: "Van Looveren:,
+    newPassword: "myNewPassword",
+    oldPassword: "myPassword"
+    token: "someTokenString"
+}
+```
+### Response data
+```
+{
+   user: {
+        email: "someone@gmail.com",
+        firstname: "Glenn",
+        lastname: "Van Looveren:,
+        imageUrl: "url to the default image",
+        role: "user",
+        username: "Glenn"
+    }
+}
+```
 
-user/resetpassword will sent an email to the user. The system will generate a uuid and builds a link to where you can insert a new password. The user can request the mail to be sent again but this will not make a new uuid. the uuid will remain valid for 24 hours. After this period the user will have to request a new password reset. if the user goes to the link with the provided uuid but it has already expired, the password will not be reset.
+## UploadAvatar
+When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.paramswill have to containa file
+### Response data
+```
+{
+    imageUrl: "new url to image".
+}
+```
 
-findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are currently not sorted but this will be a feature that is added later. The filter will put users who you've collaborated with previously first. 
+## Resetpassword
+Reset password expects an email address, a domain and a recover path (recover path MUST end with a "/"). if the email has no registered user attached to it you will get an error message. if it does an email well be sent with the specified link. a uuid will be added to the link so you should handle this. You need this uuid in order to confirm the reset. There will be no data in the response.
+### Request params
+```
+{
+    email: "someone@gmail.com",
+    domain: "http://www.mydomain.com/",
+    recoverPath: "path/to/recover/"
+}
+```
+The user will receive an email which looks like this:
+> _We've received a request to reset your collaboration account password._
 
+> _To change your password, please click this link:_
+
+> _http://www.mydomain.com/path/to/recover/d3ca87c0-f489-11e4-ae96-1305d5c9eeca_
+
+> _Password reset links are valid for only 24 hours. If the link expires, you will need to submit a new request._
+
+> _If you didn't request a change, please disregard this e-mail and your password will stay the same._
+
+## Confirm reset
+In order to confrim the reset you will need the uuid. The server only requires the new password, so if you want the user to type the password twice you will need to provide that in the front end. The user can request the mail to be sent again but this will not make a new uuid. the uuid will remain valid for 24 hours. After this period the user will have to request a new password reset. if the user goes to the link with the provided uuid but it has already expired, the password will not be reset. The response data will be a user object. Same as in updateUser
+### Request params
+```
+{
+    newPassword: "myNewPassword"
+    uuid: "d3ca87c0-f489-11e4-ae96-1305d5c9eeca"
+}
+```
+## InviteCollaborators
+params should contain an array of emails. You should also send a domain and a registerPath. Like in resetpassword, the user will be sent an email with a specific link. 
+### Request params
+```
+{
+    emails: [{
+        email: "email1@gmail.com"
+    },
+    {
+        email: "email2@gmail.com",
+    },
+    {
+        email: "email3@gmail.com"
+    }],
+    domain: "http://www.mydomain.com/",
+    registerPath: "path/to/register/"
+}
+```
+
+## Findlike
+
+findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are sorted by how many times you are in a project with a user. If you are in 5 projects and there's someone with you who is also in those 5 projects and the string occurs in his username, he will be on top of the list. Only the top 10 results are returned. Requires a token. Note that if you delete a project you no longer have 5 projects in commen.
+### Request params
+```
+{
+    token: "someTokenString",
+    username: "gle"
+}
+```
+### Response data
+```
+{
+    users: [{
+        email: "someone@gmail.com",
+        firstname: "Glenn",
+        lastname: "Van Looveren:,
+        imageUrl: "url to the default image",
+        username: "Glenn"
+        value: 5
+    }, ..]
+}
+```
 #ProjectRoutes
 
 every route expects a JWT token.
