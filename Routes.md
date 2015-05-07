@@ -74,6 +74,19 @@ this checks the user credentials and returns a token. You need to use this token
    password: "password"
 }
 ```
+### Response possible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "username or password are incorrect."
+    },
+    {
+        code: "INFO",
+        message: "User logged in successfully."
+    }
+]
+```
 ### Response data
 ```
 {
@@ -97,6 +110,7 @@ On user/exists we expect one parameter. if you want to check both you will need 
     email: "someone@gmail.com"
 }
 ```
+### Response possible messages
 ```
 {
     username: "Glenn"
