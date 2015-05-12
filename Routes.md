@@ -44,18 +44,18 @@ This will register a new user. below is an example of request parameters. email 
         message: "Username already exists."
     },
     {
-        code: "ERROR"
+        code: "ERROR",
         message: "A user has already registered using this email."
     },
     {
-        code: "ERROR"
+        code: "ERROR",
         message: "Provided email was incorrect." // can also be username, firstname, lastname etc...
     },
     {
-        code: "WARN"
+        code: "WARN",
         message: "Project does not exist."
     {
-        code: "INFO"
+        code: "INFO",
         message: "User registered successfully."
     }
 }
@@ -110,11 +110,19 @@ On user/exists we expect one parameter. if you want to check both you will need 
     email: "someone@gmail.com"
 }
 ```
-### Response possible messages
 ```
 {
     username: "Glenn"
 }
+```
+### Response possible messages
+```
+[
+    {
+        code: "INFO",
+        message: "Fetched users"
+    }
+]
 ```
 ### response data
 ```
@@ -136,6 +144,27 @@ on updateUser you can change firstname, lastname and email as well as password. 
     token: "someTokenString"
 }
 ```
+### Response prossible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "A user has already registered using this email."
+    },
+    {
+        code: "ERROR",
+        message: "Provided email was incorrect." // can also be firstname, lastname etc...
+    },
+    {
+        code: "ERROR",
+        message: "Your password was incorrect, no changes have been made."
+    },
+    {
+        code: "INFO",
+        message: "User modified successfully."
+    }
+]
+```
 ### Response data
 ```
 {
@@ -152,6 +181,19 @@ on updateUser you can change firstname, lastname and email as well as password. 
 
 ## /user/uploadavatar
 When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.paramswill have to containa file
+### Response possible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "File type was not supported."
+    },
+    {
+        code: "INFO",
+        message: "Avatar uploaded successfully."
+    }
+]
+```
 ### Response data
 ```
 {
@@ -180,6 +222,19 @@ The user will receive an email which looks like this:
 
 > _If you didn't request a change, please disregard this e-mail and your password will stay the same._
 
+### Response possible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "There is no user registered with that email."
+    },
+    {
+        code: "INFO",
+        message: "A mail has been sent to your email address."
+    }
+]
+```
 ### Response data
 ```
 {}
@@ -193,6 +248,23 @@ In order to confrim the reset you will need the uuid. The server only requires t
     newPassword: "myNewPassword"
     uuid: "d3ca87c0-f489-11e4-ae96-1305d5c9eeca"
 }
+```
+### Response possible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "You clicked an invalid link."
+    },
+    {
+        code: "ERROR"
+        message: "The password provided is not valid."
+    },
+    {
+        code: "INFO"
+        message: "You can now log in using your new password."
+    }
+]
 ```
 ### Response data
 ```
@@ -225,6 +297,20 @@ params should contain an array of emails. You should also send a domain and a re
     registerPath: "path/to/register/"
 }
 ```
+### Response possible messages
+```
+[
+    {
+        code: "INFO",
+        messages: "3 emails have been sent" //number is a variable, message will adapt when only 1 mail
+    }
+]
+```
+```
+[
+    {
+        code: "
+```
 ### response data
 ```
 {}
@@ -238,6 +324,19 @@ findlike expects atleast 3 characters, it will find all usernames that contains 
     token: "someTokenString",
     username: "gle"
 }
+```
+### Response possible messages
+```
+[
+    {
+        code: "ERROR",
+        message: "Please query using more than 1 character
+    },
+    {
+        code: "INFO"
+        message: "Users fetched succesfully."
+    }
+]
 ```
 ### Response data
 ```
