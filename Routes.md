@@ -1,5 +1,14 @@
 #Index
+######Userroutes
 * [Register](https://github.com/Arvraepe/Stage-2015/wiki/Routes#register)
+* [Login](https://github.com/Arvraepe/Stage-2015/wiki/Routes#login)
+* [User exists](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userexists)
+* [Update user](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userupdateuser)
+* [Upload avatar](https://github.com/Arvraepe/Stage-2015/wiki/Routes#useruploadavatar)
+* [Reset password](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userresetpassword)
+* [Confirm reset](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userresetpasswordconfirm)
+* [Invite collaborators](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userinvitecoworkers)
+* [Find like](https://github.com/Arvraepe/Stage-2015/wiki/Routes#userfindlike)
 
 Every result has the same structure which looks like this:
 ```javascript
@@ -313,7 +322,7 @@ params should contain an array of emails. You should also send a domain and a re
 ```javascript
 {}
 ```
-## Findlike
+## /user/findlike
 
 findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are sorted by how many times you are in a project with a user. If you are in 5 projects and there's someone with you who is also in those 5 projects and the string occurs in his username, he will be on top of the list. Only the top 10 results are returned. Requires a token. Note that if you delete a project you no longer have 5 projects in commen.
 ### Request params
