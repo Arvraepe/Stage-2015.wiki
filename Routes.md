@@ -1,5 +1,7 @@
+
+
 Every result has the same structure which looks like this:
-```
+```javascript
 { 
     "success" : boolean,  
     "messages" : [{
@@ -26,7 +28,7 @@ The interface of our server userRoutes looks like this:
 ## /register
 This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success. You can also include a uuid, If you do the user will be added to the project which has a corresponding uuid when the registration is complete.
 ### Request params
-```
+```javascript
 {
     email: "someone@gmail.com",
     firstname: "Glenn",
@@ -37,7 +39,7 @@ This will register a new user. below is an example of request parameters. email 
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     { 
         code: "ERROR",
@@ -61,21 +63,21 @@ This will register a new user. below is an example of request parameters. email 
 }
 ```
 ### Response data
-```
+```javascript
 {}
 ```
 
 ## /login
 this checks the user credentials and returns a token. You need to use this token in future calls to the api. in the code below is an example of the request parameters and the data object returned by the api:
 ### Request params
-```
+```javascript
 {
    username: "Glenn",
    password: "password"
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "ERROR",
@@ -88,13 +90,13 @@ this checks the user credentials and returns a token. You need to use this token
 ]
 ```
 ### Response data
-```
+```javascript
 {
     token: "someTokenString",
     user: {
         email: "someone@gmail.com",
         firstname: "Glenn",
-        lastname: "Van Looveren:,
+        lastname: "Van Looveren",
         imageUrl: "url to the default image",
         role: "user",
         username: "Glenn"
@@ -105,18 +107,18 @@ this checks the user credentials and returns a token. You need to use this token
 ## /user/exists
 On user/exists we expect one parameter. if you want to check both you will need to make 2 different calls. The response data is pretty straight forward. if username and email is provided in the same request, the system will only check username.
 ### request data
-```
+```javascript
 {
     email: "someone@gmail.com"
 }
 ```
-```
+```javascript
 {
     username: "Glenn"
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "INFO",
@@ -125,7 +127,7 @@ On user/exists we expect one parameter. if you want to check both you will need 
 ]
 ```
 ### response data
-```
+```javascript
 {
     exists: false
 }
@@ -134,18 +136,18 @@ On user/exists we expect one parameter. if you want to check both you will need 
 ## /user/updateuser
 on updateUser you can change firstname, lastname and email as well as password. To change the user details you do not need to send a password. If you do send a password, you also need to send the old password. If the old password is not correct none of the other user data will be modified. You will alos receive a message of this in the response. 
 ### Request params
-```
+```javascript
 {
     email: "someone@gmail.com",
     firstname: "Glenn",
-    lastname: "Van Looveren:,
+    lastname: "Van Looveren",
     newPassword: "myNewPassword",
     oldPassword: "myPassword"
     token: "someTokenString"
 }
 ```
 ### Response prossible messages
-```
+```javascript
 [
     {
         code: "ERROR",
@@ -166,12 +168,12 @@ on updateUser you can change firstname, lastname and email as well as password. 
 ]
 ```
 ### Response data
-```
+```javascript
 {
    user: {
         email: "someone@gmail.com",
         firstname: "Glenn",
-        lastname: "Van Looveren:,
+        lastname: "Van Looveren",
         imageUrl: "url to the default image",
         role: "user",
         username: "Glenn"
@@ -182,7 +184,7 @@ on updateUser you can change firstname, lastname and email as well as password. 
 ## /user/uploadavatar
 When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.paramswill have to containa file
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "ERROR",
@@ -195,7 +197,7 @@ When uploading an avatar the user will have to choose an image. The extension of
 ]
 ```
 ### Response data
-```
+```javascript
 {
     imageUrl: "new url to image".
 }
@@ -204,7 +206,7 @@ When uploading an avatar the user will have to choose an image. The extension of
 ## /user/resetpassword
 Reset password expects an email address, a domain and a recover path (recover path MUST end with a "/"). if the email has no registered user attached to it you will get an error message. if it does an email well be sent with the specified link. a uuid will be added to the link so you should handle this. You need this uuid in order to confirm the reset. There will be no data in the response.
 ### Request params
-```
+```javascript
 {
     email: "someone@gmail.com",
     domain: "http://www.mydomain.com/",
@@ -223,7 +225,7 @@ The user will receive an email which looks like this:
 > _If you didn't request a change, please disregard this e-mail and your password will stay the same._
 
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "ERROR",
@@ -236,21 +238,21 @@ The user will receive an email which looks like this:
 ]
 ```
 ### Response data
-```
+```javascript
 {}
 ```
 
 ## /user/resetpassword/confirm
 In order to confrim the reset you will need the uuid. The server only requires the new password, so if you want the user to type the password twice you will need to provide that in the front end. The user can request the mail to be sent again but this will not make a new uuid. the uuid will remain valid for 24 hours. After this period the user will have to request a new password reset. if the user goes to the link with the provided uuid but it has already expired, the password will not be reset. The response data will be a user object. Same as in updateUser
 ### Request params
-```
+```javascript
 {
     newPassword: "myNewPassword"
     uuid: "d3ca87c0-f489-11e4-ae96-1305d5c9eeca"
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "ERROR",
@@ -267,12 +269,12 @@ In order to confrim the reset you will need the uuid. The server only requires t
 ]
 ```
 ### Response data
-```
+```javascript
 {
     user: {
         email: "someone@gmail.com",
         firstname: "Glenn",
-        lastname: "Van Looveren:,
+        lastname: "Van Looveren",
         imageUrl: "url to the default image",
         role: "user",
         username: "Glenn"
@@ -282,7 +284,7 @@ In order to confrim the reset you will need the uuid. The server only requires t
 ## /user/invitecoworkers
 params should contain an array of emails. You should also send a domain and a registerPath. Like in resetpassword, the user will be sent an email with a specific link. 
 ### Request params
-```
+```javascript
 {
     emails: [{
         email: "email1@gmail.com"
@@ -298,7 +300,7 @@ params should contain an array of emails. You should also send a domain and a re
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "INFO",
@@ -306,31 +308,26 @@ params should contain an array of emails. You should also send a domain and a re
     }
 ]
 ```
-```
-[
-    {
-        code: "
-```
 ### response data
-```
+```javascript
 {}
 ```
 ## Findlike
 
 findlike expects atleast 3 characters, it will find all usernames that contains the specified username. results are sorted by how many times you are in a project with a user. If you are in 5 projects and there's someone with you who is also in those 5 projects and the string occurs in his username, he will be on top of the list. Only the top 10 results are returned. Requires a token. Note that if you delete a project you no longer have 5 projects in commen.
 ### Request params
-```
+```javascript
 {
     token: "someTokenString",
     username: "gle"
 }
 ```
 ### Response possible messages
-```
+```javascript
 [
     {
         code: "ERROR",
-        message: "Please query using more than 1 character
+        message: "Please query using more than 1 character."
     },
     {
         code: "INFO"
@@ -339,12 +336,12 @@ findlike expects atleast 3 characters, it will find all usernames that contains 
 ]
 ```
 ### Response data
-```
+```javascript
 {
     users: [{
         email: "someone@gmail.com",
         firstname: "Glenn",
-        lastname: "Van Looveren:,
+        lastname: "Van Looveren",
         imageUrl: "url to the default image",
         username: "Glenn"
         value: 5
