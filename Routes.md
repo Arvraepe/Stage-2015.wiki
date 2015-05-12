@@ -1,4 +1,5 @@
-
+#Index
+* [Register](https://github.com/Arvraepe/Stage-2015/wiki/Routes#register)
 
 Every result has the same structure which looks like this:
 ```javascript
