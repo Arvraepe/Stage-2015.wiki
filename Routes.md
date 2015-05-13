@@ -377,8 +377,8 @@ create will make a new project. Name, code and description are required(note tha
     name: "My Project"
     description: "description of what my project is about"
     deadline: "2015-05-20T22:00:00.000Z" //this represents a Date Object
-    collaborators: ["username", "someone@gmail.com"]
-    standardStates: ["Not Started", "In Progress, "Done"]
+    collaborators: ["username", "someone@gmail.com", ..]
+    standardStates: ["Not Started", "In Progress", "Done",..]
     token: "sometokenstring"
 }
 ```
@@ -407,18 +407,23 @@ create will make a new project. Name, code and description are required(note tha
     }
 ]
 ```
+### Response data 
+```javascript
 data : {
-    project : {Object}
+    project : {
+    code: "TEST",
+    collaborators: ["userId1", "userId2", ..],
+    deadline: "2015-05-20T22:00:00.000Z", //this represents a Date Object
+    description: "description of what my project is about",
+    leader: "userId3",
+    name: "My Project",
+    standardStates: ["Not Started", "In Progress", "Done",..],
+    startDate: "2015-05-12T22:00:00.000Z", //this represents a Date object,
+    _id: "projectId1"
+   }
 }
 ```
-the states parameter is an array of objects which looks like this:
-```
-states : [
-    {
-        state : String
-    },...
-]
-```
+
 
 getProjects will fetch all the projects associated with the current user. The data object sent by the server looks like this:
 ```
