@@ -361,7 +361,7 @@ findlike expects atleast 3 characters, it will find all usernames that contains 
 #ProjectRoutes
 
 every route expects a JWT token.
-* /project/create - POST - 5 parameters: name, description, collaborators, dealine and states
+* /project/create - POST - 6 parameters: code, name, description, collaborators, dealine and states
 * /project/getprojects - GET - no parameters
 * /project/getproject - GET - 1 parameter: projectId
 * /project/delete - DELETE - 1 parameter: projectId
@@ -369,7 +369,7 @@ every route expects a JWT token.
 * /project/changeleader - PUT - 2 parameters: projectId, userId
 
 ## /project/create
-create will make a new project. Name, code and description are required(note that code cannot be changed after the creation of the project). Collaborators is an array of strings, these strings can represent 2 things, a username or a password. If a username exists they will be added to the project. If not the system will make a warning message saying the user does not exist, the system will not abort the operation. if an email exists the user will be added to the project and won't receive any mail. If not, an email will be sent to the specified email address with a registrationlink. If the user uses this link to register, he will automatically be added to the project when the registration is complete. The leader of the project will always be the person that created it. The server will sent back a data object with the created project in it.
+create will make a new project. Name, code and description are required(note that code cannot be changed after the creation of the project). Collaborators is an array of strings, these strings can represent 2 things, a username or a password. If a username exists they will be added to the project. If not the system will make a warning message saying the user does not exist, the system will not abort the operation. if an email exists the user will be added to the project and won't receive any mail. If not, an email will be sent to the specified email address with a registrationlink. If the user uses this link to register, he will automatically be added to the project when the registration is complete. The leader of the project will always be the person that created it. Deadline and collaborators are optional. The server will sent back a data object with the created project in it.
 ### request params
 ```javascript
 {
@@ -400,7 +400,7 @@ create will make a new project. Name, code and description are required(note tha
     {
         code: "INFO",
         message: "x emails have been sent" // message will adapt when there is only 1 email sent
-    }
+    },
     {
         code: "INFO", 
         message:"Your project now has x collabortors" //message will adapt when there's only 1 collaborator
@@ -424,18 +424,105 @@ data : {
 }
 ```
 
-
-getProjects will fetch all the projects associated with the current user. The data object sent by the server looks like this:
-```
-data : {
-    myProjects : [{Object},..]
-    otherProjects : [{Object},..]
+## /project/getprojects
+getProjects will fetch all the projects associated with the current user. The respone will contain 2 arrays, one will be all the projects in which the user is the leader, and the other where the user is a collaborator.
+### Request parameters
+```javascript 
+{
+    token: "sometokenstring"
 }
 ```
-myProjects are project which current user is leader of, otherProjects are projects which user is a collaborator.
-
+### Response possible messages
+```javascript
+[
+    {
+        code: "INFO",
+        messages: "Projects fetched."
+    }
+]
+```
+### Response data
+```javascript
+{
+    myProjects: [{
+        code: "TEST",
+        collaborators: ["userId1", "userId2", ..],
+        deadline: "2015-05-20T22:00:00.000Z", //this represents a Date Object
+        description: "description of what my project is about",
+        leader: "userId3",
+        name: "My Project",
+        standardStates: ["Not Started", "In Progress", "Done",..],
+        startDate: "2015-05-12T22:00:00.000Z", //this represents a Date object,
+        _id: "projectId1"
+   }, ..],
+   otherProjects: [{
+        code: "PROJECT",
+        collaborators: ["userId3", "userId2", ..],
+        deadline: "2015-05-20T22:00:00.000Z", //this represents a Date Object
+        description: "description of what my project is about",
+        leader: "userId1",
+        name: "Someone's Project",
+        standardStates: ["Not Started", "In Progress", "Done",..],
+        startDate: "2015-05-12T22:00:00.000Z", //this represents a Date object,
+        _id: "projectId2"
+    },..]
+}
+```
+## /project/getproject
 getproject will fetch a specefic project. The system will also fetch all user data in the project, so collaborators will be an array of user objects instead of just an array of userId strings.
-
+### Request params
+```javascript
+{
+    projectId: "projectId1"
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+[
+    {
+        code: "ERROR",
+        message: "You have no rights to see this project."
+    },
+    {
+        code: "INFO",
+        message: "Project fetched successfully.'
+    }
+]
+```
+### Response data
+```javascript
+{
+    project: {
+        boards: [{ 
+            name: "General",
+            projectId: "projectId1",
+            states: ["Not started", "In progress", "Done",..],
+            statesMap: [{"Not Started": 0}, {"In progress": 0}, {"Done": 0},..],
+            _id: "boardId"
+        },..],
+        code: "TEST",
+        collaborators: [{
+            imageUrl: "url to image",
+            name: "Glenn Van Looveren",
+            username: "Glenn",
+            _id: "userId3"
+        },..],
+        deadline: "2015-05-20T22:00:00.000Z", //this represents a Date Object
+        description: "description of what my project is about.",
+        leader: {
+            imageUrl: "url to image",
+            name: "Sam Baeck",
+            username: "Sam",
+            _id: "userId2"
+        },
+        name: "My Project",
+        standardStates: ["Not Started", "In Progress", "Done",..],
+        startDate: "2015-05-12T22:00:00.000Z", //this represents a Date object,
+        _id: "projectId2"
+    }
+}
+```
 delete is obvious. Only the leader of a project can delete.
 
 update works similar to create. it still expects a list of collaborators, so if you want to add just 1 collaborator you still need to make an update call with all previous collaborators in the array, in addition to the new collaborator. the same goes for states. The server will give a response of the updated project, however, unlike register, the project will now have all the users objects instead of just the userId strings.
