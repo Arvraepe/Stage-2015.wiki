@@ -469,7 +469,7 @@ getProjects will fetch all the projects associated with the current user. The re
 }
 ```
 ## /project/getproject
-getproject will fetch a specefic project. The system will also fetch all user data in the project, so collaborators will be an array of user objects instead of just an array of userId strings.
+getproject will fetch a specefic project. The system will also fetch all user data in the project, so collaborators will be an array of user objects instead of just an array of userId strings. It will also get all the boards for the project. This will be an array. The board objects will have a special "statesMap" property. This is an array of objects. The key of each object is a state of the board. The number represents how many tasks are in that state. 
 ### Request params
 ```javascript
 {
