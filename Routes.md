@@ -36,7 +36,7 @@ The interface of our server userRoutes looks like this:
 * /user/findlike - GET - 1 parameter: username
 
 ## /register
-This will register a new user. below is an example of request parameters. email and username needs to be unique so if it already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success. You can also include a uuid, If you do the user will be added to the project which has a corresponding uuid when the registration is complete.
+This will register a new user. below is an example of request parameters. email and username needs to be unique so if it's already taken you will receive an error. In the response no data of the saved user is returned, you will only get a message and a success. You can also include a uuid, If you do the user will be added to the project which has a corresponding uuid when the registration is complete, see [Create project](https://github.com/Arvraepe/Stage-2015/wiki/Routes#projectcreate).
 ### Request params
 ```javascript
 {
@@ -70,7 +70,7 @@ This will register a new user. below is an example of request parameters. email 
         code: "INFO",
         message: "User registered successfully."
     }
-}
+]
 ```
 ### Response data
 ```javascript
@@ -144,7 +144,7 @@ On user/exists we expect one parameter. if you want to check both you will need 
 ```
 
 ## /user/updateuser
-on updateUser you can change firstname, lastname and email as well as password. To change the user details you do not need to send a password. If you do send a password, you also need to send the old password. If the old password is not correct none of the other user data will be modified. You will alos receive a message of this in the response. 
+on updateUser you can change firstname, lastname and email as well as password. To change the user details you do not need to send a password. If you do send a password, you also need to send the old password. If the old password is not correct none of the other user data will be modified. You will also receive a message of this in the response. 
 ### Request params
 ```javascript
 {
@@ -192,7 +192,7 @@ on updateUser you can change firstname, lastname and email as well as password. 
 ```
 
 ## /user/uploadavatar
-When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.paramswill have to containa file
+When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.params will have to contain a file
 ### Response possible messages
 ```javascript
 [
@@ -304,7 +304,7 @@ params should contain an array of emails. You should also send a domain and a re
     },
     {
         email: "email3@gmail.com"
-    }],
+    },..],
     domain: "http://www.mydomain.com/",
     registerPath: "path/to/register/"
 }
@@ -368,7 +368,44 @@ every route expects a JWT token.
 * /project/update - PUT - 5 parameters: name, description, colaborators, dealine and states
 * /project/changeleader - PUT - 2 parameters: projectId, userId
 
-create will make a new project. Name and description are required. Collaborators is an array of strings, these strings can represent 2 things, a username or a password. If a username exists they will be added to the project. If not the system will make a warning message saying the user does not exist, the system will not abort the operation. if an email exists the user will be added to the project and won't receive any mail. If not, an email will be sent to the specified email address with a registrationlink. If the user uses this link to register, he will automatically be added to the project when the registration is complete. The leader of the project will always be the person that created it. The server will sent back a data object with the created project in it.
+## /project/create
+create will make a new project. Name, code and description are required(note that code cannot be changed after the creation of the project). Collaborators is an array of strings, these strings can represent 2 things, a username or a password. If a username exists they will be added to the project. If not the system will make a warning message saying the user does not exist, the system will not abort the operation. if an email exists the user will be added to the project and won't receive any mail. If not, an email will be sent to the specified email address with a registrationlink. If the user uses this link to register, he will automatically be added to the project when the registration is complete. The leader of the project will always be the person that created it. The server will sent back a data object with the created project in it.
+### request params
+```javascript
+{
+    code: "TEST",
+    name: "My Project"
+    description: "description of what my project is about"
+    deadline: "2015-05-20T22:00:00.000Z" //this represents a Date Object
+    collaborators: ["username", "someone@gmail.com"]
+    standardStates: ["Not Started", "In Progress, "Done"]
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+[
+    {
+        code: "ERROR",
+        message: "name needs to be between x and y characters long" //name can also be description, code etc... x and y will vary
+    },
+    {
+        code: "WARN",
+        message: "username does not exist"
+    },
+    {
+        code: "WARN",
+        message: "You cannot add yourself to a project you own."
+    },
+    {
+        code: "INFO",
+        message: "x emails have been sent" // message will adapt when there is only 1 email sent
+    }
+    {
+        code: "INFO", 
+        message:"Your project now has x collabortors" //message will adapt when there's only 1 collaborator
+    }
+]
 ```
 data : {
     project : {Object}
