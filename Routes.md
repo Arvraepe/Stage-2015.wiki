@@ -192,7 +192,13 @@ on updateUser you can change firstname, lastname and email as well as password. 
 ```
 
 ## /user/uploadavatar
-When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request.params will have to contain a file
+When uploading an avatar the user will have to choose an image. The extension of this image will be saved in the database. If the user uploads more than one image the older image will be overwritten. Each user can only have one image. The image is renamed to the username of the user + the extension. Right now we only support GIF, JPG and PNG. The request will have to contain a file
+### Request params
+```javascript
+{
+    token: "sometokenstring"
+}
+```
 ### Response possible messages
 ```javascript
 [
@@ -367,6 +373,8 @@ every route expects a JWT token.
 * /project/delete - DELETE - 1 parameter: projectId
 * /project/update - PUT - 5 parameters: name, description, colaborators, dealine and states
 * /project/changeleader - PUT - 2 parameters: projectId, userId
+* /project/membersdesc - GET - 1 parameter: projectId
+* /project/members - GET - 1 parameter: projectId
 
 ## /project/create
 create will make a new project. Name, code and description are required(note that code cannot be changed after the creation of the project). Collaborators is an array of strings, these strings can represent 2 things, a username or a password. If a username exists they will be added to the project. If not the system will make a warning message saying the user does not exist, the system will not abort the operation. if an email exists the user will be added to the project and won't receive any mail. If not, an email will be sent to the specified email address with a registrationlink. If the user uses this link to register, he will automatically be added to the project when the registration is complete. The leader of the project will always be the person that created it. Deadline and collaborators are optional. The server will sent back a data object with the created project in it.
@@ -523,8 +531,121 @@ getproject will fetch a specefic project. The system will also fetch all user da
     }
 }
 ```
-delete is obvious. Only the leader of a project can delete.
+## /project/delete
+Will delete the specified project. You cannot delete projects you do not own. only requires a projectId
+### Request params
+```javascript
+{
+    projectId: "projectId4",
+    token: "sometokenstring"
+}
+```
+### Response prossible messages
+```javascript
+[
+    {
+        code: "ERROR",
+        message: "You have no right to delete the project.",
+    },
+    {
+        code: "INFO",
+        message: "Project has been deleted."
+    }
+]
+```
+### Response data
+```
+{}
+```
 
-update works similar to create. it still expects a list of collaborators, so if you want to add just 1 collaborator you still need to make an update call with all previous collaborators in the array, in addition to the new collaborator. the same goes for states. The server will give a response of the updated project, however, unlike register, the project will now have all the users objects instead of just the userId strings.
+## /project/update
+update works similar to create. it still expects a list of collaborators, so if you want to add just 1 collaborator you still need to make an update call with all previous collaborators in the array, in addition to the new collaborator. the same goes for states. The server will give a response of the updated project, however, unlike create, the project will now have all the users objects instead of just the userId strings.
+### Request params
+```javascript
+{
+    collaborators: ["aUsername", "anEmail@gmail.com",..],
+    deadline: "2015-06-16T22:00:00.000Z", //this represents a date object
+    description: "My new description.",
+    name: "myNewProjectName",
+    standardStates: ["todo", "started", "done",..],
+    _id: "projectId4",
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+[
+    {
+        code: "ERROR",
+        message: "name needs to be between x and y characters long" //name can also be description, x and y will vary
+    },
+    {
+        code: "ERROR",
+        message: "You cannot update a project you do not own"
+    },
+    {
+        code: "WARN",
+        message: "username does not exist"
+    },
+    {
+        code: "WARN",
+        message: "You cannot add yourself to a project you own."
+    },
+    {
+        code: "INFO",
+        message: "x emails have been sent" // message will adapt when there is only 1 email sent
+    },
+    {
+        code: "INFO", 
+        message:"Your project now has x collabortors" //message will adapt when there's only 1 collaborator
+    },
+    {
+        code: "INFO",
+        message: "Project updated successfully."
+    }
+]
+```
+### Response data
+```javascript
+{
+    project: {
+        boards: [{
+            name: "General",
+            projectId: "projectId4",
+            states: ["not started", "in progress", "done"],
+            statesMap: [
+                {
+                    "not started": 0
+                },
+                {
+                    "in progress": 0
+                },
+                {
+                    "done": 0
+                }
+            ],
+            _id: "boardId1"
+        },..]
+        code: "PROJ4"
+        collaborators: [{
+            imageUrl: "url to image",
+            name: "Glenn Van Looveren",
+            username: "GlennVL",
+            id: "userId1"
+        },..],
+        deadline: "2015-06-16T22:00:00.000Z", //this represents a date object
+        description: "My new description.",
+        leader: {
+            imageUrl: "url to image",
+            name: "Sam Baeck",
+            username: "SamB",
+            id: "userId2"
+        },
+        name: "myNewProjectName",
+        standardStates: ["todo", "started", "done",..],
+        startDate: "2015-06-22T22:00:00.000Z", //this represents a date object
+        _id: "projectId4"
+}
+```
 
 changeleader will change the leader of the project to the specified user. Only the leader of the project can change the leader. Only collaborators of projects can become leaders.
