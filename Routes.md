@@ -714,3 +714,49 @@ changeleader will change the leader of the project to the specified user. Only t
         _id: "projectId4"
     }
 }
+
+# BoardRoutes
+
+* /board/create - POST - 4 params: name, description, deadline(optional), states
+* /board - GET - 1 param: boardId
+* /board - PUT - 5 params: name, description, deadline, states, _id
+* /board - DELETE - 1 param: boardId
+* /boardsdescriptors - GET - 1 param: projectId
+
+## /board/create
+This will create a board in the project. Must be the leader of a project to be able to create a board.
+### Request params
+```javascript
+{
+    deadline: "2015-06-16T22:00:00.000Z", //this represents a date object
+    description: "board description.",
+    name: "board name",
+    projectId: "projectId2",
+    states: ["todo", "started", "done"],
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+```
+### Response data
+```javascript
+{
+    board:
+        description: "board description.",
+        name: "board name",
+        projectId: "projectId2",
+        states: ["todo", "started", "done"],
+        statesMap: [{
+            "todo": 0
+        },
+        {
+            "started": 0
+        },
+        {
+            done: 0
+        }],
+        _id: "boardId5"
+    }
+}
+```
