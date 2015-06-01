@@ -714,7 +714,7 @@ changeleader will change the leader of the project to the specified user. Only t
         _id: "projectId4"
     }
 }
-
+```
 # BoardRoutes
 
 * /board/create - POST - 4 params: name, description, deadline(optional), states
@@ -738,6 +738,20 @@ This will create a board in the project. Must be the leader of a project to be a
 ```
 ### Response possible messages
 ```javascript
+[
+    {
+        code: "ERROR",
+        message: "You are not the leader of this project"
+    },
+    {
+        code: "ERROR",
+        message: "property is invalid" // any property of the board that is validated can produce this error, the name of the property will be in the message
+    },
+    {
+        code: "INFO",
+        message: "the <boardname> board has been created for your project"
+    }
+]
 ```
 ### Response data
 ```javascript
@@ -757,6 +771,86 @@ This will create a board in the project. Must be the leader of a project to be a
             done: 0
         }],
         _id: "boardId5"
+    }
+}
+```
+
+## /board - GET
+returns a board with the provided id. You need to be a member of the project to get a board.
+### Request params
+```javascript
+{
+    boardId: "boardId2",
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+
+```
+### Response data
+```javascript
+{
+    board: {
+        description: "My board description.",
+        name: "my board",
+        parentProject: {
+            code: "PROJ8",
+            collaborators: [{
+                imageUrl: "url to image",
+                name: "Glenn Van Looveren",
+                username: "GlennVL",
+                _id: "userId1"
+            },..],
+            leader: {
+                imageUrl: "url to image",
+                name: "Sam Baeck",
+                username: "SamB",
+                _id: "userId2"
+            },
+            name: "My project",
+            startDate: "2015-06-22T22:00:00.000Z", //this represents a date object
+            _id: "projectId8"
+        },
+        projectId: "projectId8",
+        states: ["started", "done"],
+        tasks: [{
+            assignee: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            },
+            boardId: "boardId2",
+            comments: [{
+                comment: "nice work!",
+                timestamp: "2015-06-22T22:00:00.000Z", //this represents a date object
+                user: {
+                    firstname: "Glenn",
+                    lastname: "Van Looveren",
+                    imageUrl: "url to image",
+                    username: "GlennVL",
+                    _id: "userId1"
+                },
+                _id: "commentId16"
+            },..],
+            creator: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            },
+            description: "board description",
+            identifier: "PROJ8-1",
+            important: false,
+            projectId: "projectId8",
+            state: "done",
+            title: "task title",
+            _id: "taskId8"
+            }..],
+        _id: "boardId2"
     }
 }
 ```
