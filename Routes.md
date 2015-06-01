@@ -631,7 +631,7 @@ update works similar to create. it still expects a list of collaborators, so if 
             imageUrl: "url to image",
             name: "Glenn Van Looveren",
             username: "GlennVL",
-            id: "userId1"
+            _id: "userId1"
         },..],
         deadline: "2015-06-16T22:00:00.000Z", //this represents a date object
         description: "My new description.",
@@ -639,13 +639,78 @@ update works similar to create. it still expects a list of collaborators, so if 
             imageUrl: "url to image",
             name: "Sam Baeck",
             username: "SamB",
-            id: "userId2"
+            _id: "userId2"
         },
         name: "myNewProjectName",
         standardStates: ["todo", "started", "done",..],
         startDate: "2015-06-22T22:00:00.000Z", //this represents a date object
         _id: "projectId4"
+    }
 }
 ```
 
+## /project/changeleader
 changeleader will change the leader of the project to the specified user. Only the leader of the project can change the leader. Only collaborators of projects can become leaders.
+### Request params
+```javascript
+{
+    projectId: "projectId4",
+    userId: "userId2",
+    token: "sometokenstring"
+}
+```
+### Response possible messages
+```javascript
+[
+    {
+        code: "ERROR",
+        message: "You cannot promote someone to leader if you are not the leader"
+    },
+    {
+        code: "INFO",
+        message: "You are no longer leader of this project"
+    }
+]
+```
+### Response data
+```javascript
+{
+    project: {
+        boards: [{
+            name: "General",
+            projectId: "projectId4",
+            states: ["not started", "in progress", "done"],
+            statesMap: [
+                {
+                    "not started": 0
+                },
+                {
+                    "in progress": 0
+                },
+                {
+                    "done": 0
+                }
+            ],
+            _id: "boardId1"
+        },..]
+        code: "PROJ4"
+        collaborators: [{
+            imageUrl: "url to image",
+            name: "Sam Baeck",
+            username: "SamB",
+            _id: "userId2"
+        },..],
+        deadline: "2015-06-16T22:00:00.000Z", //this represents a date object
+        description: "My new description.",
+        leader: {
+            imageUrl: "url to image",
+            name: "Glenn Van Looveren",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        name: "myNewProjectName",
+        standardStates: ["todo", "started", "done",..],
+        startDate: "2015-06-22T22:00:00.000Z", //this represents a date object
+        _id: "projectId4"
+    }
+}
