@@ -973,3 +973,172 @@ get all the boards for a specified project. Boards will not contain as much data
     },..]
 }
 ```
+# TaskRoutes
+
+* /task/create - POST - 7 params: name, description, important, assignee, deadline, boardId, projectId
+* /task - GET - 1 param: taskId
+* /task - PUT - 6 params: name, description, important, assignee, deadline, state
+* /task/comment - POST - 1 param: comment
+* /task/comment - PUT - 2 params: comment, _id
+* /task/comment - DELETE - 1 param: _id
+* /task/switchboard - PUT - 2 params: _id, boardId
+* /task/changestate - PUT - 2 params: state and _id
+
+## /task/create
+this will create a new task, every member of the project can create a new task.
+### Request params
+```javascript
+{
+    task: {
+        assignee: "userId1",
+        boardId: "boardId5",
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        important: true,
+        projectId: "projectId5",
+        title: "TaskTitle"
+    },
+    token: "sometokenstring"
+]
+```
+### Response data
+```javascript
+{
+    task: {
+        assignee: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        boardId: "boardId5",
+        comments: [],
+        creator: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        identifier: "PROJ5-5",
+        important: true,
+        projectId: "projectId5",
+        state: "todo",
+        title: "TaskTitle"
+        _id: "taskId5"
+    }
+}
+```
+
+## /task - GET
+gets the task with specified id. also retrieves the states of the board the task is in. 
+### Request params
+```javascript
+{
+    _id: "taskId5"
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{
+    boardstates: ["todo", "started", "done"],
+    task: {
+        assignee: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        boardId: "boardId5",
+        comments: [{
+            comment: "well done",
+            user: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+             },
+            _id: "commentId"
+        },..],
+        creator: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        identifier: "PROJ5-5",
+        important: true,
+        projectId: "projectId5",
+        state: "todo",
+        title: "TaskTitle",
+        _id: "taskId5"
+    }
+}
+```
+## /task - PUT
+updates a task. only creator and assignee can update a task. This path can be used to change states.
+### Request params
+```javascript
+{
+    task: {
+        assignee: "userId1",
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        important: true,
+        state: "done",
+        title: "TaskTitle",
+        _id: "taskId8"
+    },
+    token: "sometokenstring"
+]
+```
+### Response data
+```javascript
+{
+    task: {
+        assignee: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        boardId: "boardId5",
+        comments: [{
+            comment: "well done",
+            user: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+             },
+            _id: "commentId"
+        },..],
+        creator: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        identifier: "PROJ5-5",
+        important: true,
+        projectId: "projectId5",
+        state: "todo",
+        title: "TaskTitle",
+        _id: "taskId5"
+    }
+}
+```
