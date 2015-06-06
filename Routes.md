@@ -854,3 +854,122 @@ returns a board with the provided id. You need to be a member of the project to 
     }
 }
 ```
+
+## /board - PUT
+update the specified board. only the project leader can update a board.
+### Request params
+```javascript
+{
+    description: "my new description",
+    name: "newName",
+    states: ["todo", "started" "done"],
+    token: "sometokenstring",
+    _id: "boardId8"
+}
+```
+### response possible messages
+```javascript
+```
+### response data
+```javascript
+{
+    board: {
+        description: "my new description",
+        name: "newName",
+        parentProject: {
+            code: "PROJ7",
+            collaborators: [{
+                imageUrl: "url to image",
+                name: "Glenn Van Looveren",
+                username: "GlennVL",
+                _id: "userId1"
+            },..],
+            leader: {
+                imageUrl: "url to image",
+                name: "Arne Van Raepenbusch",
+                username: "ArneVR",
+                _id: "userId3"
+            },
+            startDate: "2015-06-22T22:00:00.000Z", //this represents a date object
+            _id: "projectId7"
+        },
+        projectId: "projectId7"
+        states: ["todo", "started", "done"],
+        tasks: [{
+            assignee: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            },
+            boardId: "boardId8",
+            comments: [{
+                comment: "nice work!",
+                timestamp: "2015-06-22T22:00:00.000Z", //this represents a date object
+                user: {
+                    firstname: "Glenn",
+                    lastname: "Van Looveren",
+                    imageUrl: "url to image",
+                    username: "GlennVL",
+                    _id: "userId1"
+                },
+                _id: "commentId16"
+            },..],
+            creator: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            },
+            description: "board description",
+            identifier: "PROJ8-1",
+            important: false,
+            projectId: "projectId8",
+            state: "done",
+            title: "task title",
+            _id: "taskId8"
+        }..],
+        _id: "boardId8"
+    }
+}
+```
+## /board - DELETE
+Deletes a board, all tasks will also be deleted. Only leader can delete.
+### request params
+```javascript
+{
+    _id: "boardId5",
+    token: "some token string"
+}
+```
+### response possible messages
+```javascript
+{}
+```
+### Response data
+```javascript
+{}
+```
+## /boardsdescriptor
+get all the boards for a specified project. Boards will not contain as much data compared to /board - GET.
+### Request params
+```javascript
+{
+    projectId: "projectId2",
+    token: "sometokenstring"
+}
+### Request possible messages
+```javascript
+{}
+```
+### Response data
+```javascript
+{
+    boards: [{
+        name: "boardName",
+        _id: "boardId5"
+    },..]
+}
+```
