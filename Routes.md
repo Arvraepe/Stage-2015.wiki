@@ -1281,3 +1281,77 @@ This can also be done by using /task - PUT, however this will not check if the p
     }
 }
 ```
+# NotificationRoutes
+Notifications are made by the system automaticly. Everytime someone edits a task, board or project a notification is generated. You can make calls to make notifications, you can only get them.
+
+* /notification/user - GET - 2 params: limit and timestamp;
+* /notification/board - GET - 1 param: boardId
+
+## /notification/user
+Gets all notification in all project in which the user is member or leader of. timeStamp is optional. If timestamp is not provided system will fetch the most recent notifications.
+### Request params
+```javascript
+{
+    timeStamp: "2015-06-11T22:00:00.000Z",
+    limit: "5",
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{
+    notifications: [{
+        description:  " has created the <strong>tasks</strong> board in the <strong>Agile collaboration Webapp</strong> project",
+        subjectDescriptor: {
+            projectId: "projectId9",
+            user: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            }
+        },
+        subjectType: "BOARD",
+        timestamp: "2015-06-11T22:00:00.000Z",
+        type: "CREATE",
+        _id: "notificationId5"
+    },..]
+}
+```
+
+## /notification/board
+Gets all notification in the specified board. limit is how much notifications the system will fetch
+### Request params
+```javascript
+{
+    timeStamp: "2015-06-11T22:00:00.000Z",
+    limit: "5",
+    token: "sometokenstring",
+    boardId: "boardId5"
+}
+```
+### Response data
+```javascript
+{
+    notifications: [{
+        description:  " has created the <strong>My task</strong>task on the <strong>MyBoard</strong> board in the <strong>Agile collaboration Webapp</strong> project",
+        subjectDescriptor: {
+            projectId: "projectId9",
+            boardId: "boardId5",
+            taskId: "taskId16",
+            user: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+            }
+        },
+        subjectType: "TASK",
+        timestamp: "2015-06-11T22:00:00.000Z",
+        type: "CREATE",
+        _id: "notificationId5"
+    },..]
+}
+```
