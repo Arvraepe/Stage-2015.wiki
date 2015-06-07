@@ -13,6 +13,7 @@
         date: Date
     }
 }
+```
 Username has to be unique. email has to be unique. imageUrl will contain a link to the users profilepicture. 
 Recovery is used to recover a lost password.
 
