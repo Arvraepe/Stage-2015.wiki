@@ -1142,3 +1142,142 @@ updates a task. only creator and assignee can update a task. This path can be us
     }
 }
 ```
+
+## /task/comment - POST
+Adds a comment to the specified task. Any member of the project can add comments.
+### Request params
+```javascript
+{
+    comment: "my comment on the task",
+    _id: "taskId8",
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{
+    comment: {
+        comment: "my comment on the task",
+        timeStamp: "2015-06-11T22:00:00.000Z",
+        user: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        }
+        _id: "commentId1"
+    }
+}
+```
+## /task/comment - PUT
+Edit a comment, only the person who made the comment can edit it.
+### Request params
+```javascript
+{
+    comment: {
+        comment: "my comment on the task",
+        _id: "commentId1"
+    },
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{
+    comment: {
+        comment: "my comment on the task",
+        timeStamp: "2015-06-11T22:00:00.000Z",
+        user: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        }
+        _id: "commentId1"
+    }
+}
+```
+##/task/comment - DELETE
+Deletes a comment. Only the assignee and the creator of a comment can delete a comment.
+### Request params
+```javascript
+{
+    commentId: "commentId1",
+    token: "sometokenstring"
+}
+```
+### Response data
+```
+{}
+```
+## /task/switchboard
+Switches a task to the designated board. 
+### Request params
+```javascript
+{
+    task: {
+        boardId: "boardId4",
+        _id: "taskId8"
+    },
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{}
+```
+## /task/changestate
+This can also be done by using /task - PUT, however this will not check if the person making the call is assignee or creator of the task. Changestate can be used by any person who is in the project. 
+### Request params
+```javascript
+{
+    task: {
+        state: "done",
+        _id: "taskId5"
+    },
+    token: "sometokenstring"
+}
+```
+### Response data
+```javascript
+{
+    task: {
+        assignee: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        boardId: "boardId5",
+        comments: [{
+            comment: "well done",
+            user: {
+                firstname: "Glenn",
+                lastname: "Van Looveren",
+                imageUrl: "url to image",
+                username: "GlennVL",
+                _id: "userId1"
+             },
+            _id: "commentId"
+        },..],
+        creator: {
+            firstname: "Glenn",
+            lastname: "Van Looveren",
+            imageUrl: "url to image",
+            username: "GlennVL",
+            _id: "userId1"
+        },
+        deadline: "2015-06-11T22:00:00.000Z",
+        description: "a description of the task",
+        identifier: "PROJ5-5",
+        important: true,
+        projectId: "projectId5",
+        state: "done",
+        title: "TaskTitle",
+        _id: "taskId5"
+    }
+}
+```
